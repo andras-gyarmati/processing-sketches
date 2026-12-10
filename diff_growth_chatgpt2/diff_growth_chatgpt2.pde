@@ -5,7 +5,7 @@ float resampleDistance, relaxDistance, margin;
 
 void setup() {
   size(1000, 1000);
-  surface.setLocation(10, 10);
+  //surface.setLocation(10, 10);
   margin = 50;
   PVector currentPointVector = new PVector(0, 100);
   PVector center = new PVector(width / 2, height / 2);
@@ -19,7 +19,6 @@ void setup() {
     currentPointVector.rotate(TWO_PI / initPointCount);
   }
   noFill();
-  stroke(0);
   strokeWeight(3);
   rectMode(CENTER);
   //frameRate(1);
@@ -39,17 +38,17 @@ void update() {
 }
 
 void draw() {
-  float scaler = 1.125;
+  float scaler = 1.225;
   if (scaler < 1.00001) scaler = 1.00001;
   relaxDistance = scaler * resampleDistance;
-  background(150);
+  background(30);
   drawShape(points);
   update();
 }
 
 void drawShape(ArrayList<PVector> array) {
   beginShape();
-  stroke(0);
+  stroke(220);
   for (PVector point : array) {
     vertex(point.x, point.y);
     ellipse(point.x, point.y, 3, 3);
@@ -58,7 +57,7 @@ void drawShape(ArrayList<PVector> array) {
   //  PVector point = array.get(i);
   //  curveVertex(point.x, point.y);
   //}
-  stroke(255, 0, 0);
+  stroke(220, 110, 110);
   endShape();
 }
 
